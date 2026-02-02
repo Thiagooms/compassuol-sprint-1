@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Notícias RSS</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>Consulta de Notícias RSS</h1>
+    <div class="container">
+        <button class="btn" onclick="loadData()">Carregar Notícias</button>
+        <button class="btn" onclick="updateNoticias()">Atualizar Notícias</button>
+        <ul id="lista" class="news-list"></ul>
+    </div>
+    <script>
+        async function loadData() {
+            const res = await fetch('http://ec2-3-142-134-20.us-east-2.compute.amazonaws.com:3000/api/data');
+            const data = await res.json();
+            const lista = document.getElementById('lista');
+            lista.innerHTML = '';
+            data.forEach(item => {
+                const li = document.createElement('li');
+                li.className = 'news-card';
+                li.innerHTML = `
+                    <a class="news-title" href="${item.url}" target="_blank">${item.title}</a>
+                    <div class="news-desc">${item.description}</div>
+                    <div class="news-author">${item.author ? 'Por ' + item.author : ''}</div>
+                `;
+                lista.appendChild(li);
+            });
+        }
+        
+        async function updateNoticias() {
+            const res = await fetch('http://ec2-3-142-134-20.us-east-2.compute.amazonaws.com:3000/api/update');
+            const result = await res.json();
+            alert(result.message || 'Notícias atualizadas!');
+            loadData();
+        }
+    </script>
+</body>
+</html>

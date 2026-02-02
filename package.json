@@ -1,0 +1,30 @@
+{
+  "name": "sprints-2-3-pb-aws-maio",
+  "version": "1.0.0",
+  "description": "RSS utilizado no projeto: Folha de São Paulo.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Compass-pb-aws-2025-MAIO/sprints-2-3-pb-aws-maio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Compass-pb-aws-2025-MAIO/sprints-2-3-pb-aws-maio/issues"
+  },
+  "homepage": "https://github.com/Compass-pb-aws-2025-MAIO/sprints-2-3-pb-aws-maio#readme",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.830.0",
+    "aws-sdk": "^2.1692.0",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "iconv-lite": "^0.6.3",
+    "rss-parser": "^3.13.0"
+  }
+}

@@ -1,0 +1,15 @@
+
+
+services:
+  src:
+    build: .
+    container_name: rss-app
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+      - /app/node_modules
+    working_dir: /src
+    command: node server.js
